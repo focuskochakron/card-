@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บัตรสมาชิกกลุ่ม ขวัญใจด่านตรวจ</title>
+  <meta name="description" content="เว็บทำบัตรสมาชิกกลุ่ม ขวัญใจด่านตรวจ แบบขำ ๆ ใส่รูป เลือกธีม ระดับ ติดสติกเกอร์ แล้วดาวน์โหลดเป็น PNG ได้ทันทีในเครื่องคุณ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-badge">🎉 บัตรทำเล่นเพื่อความฮา</div>
+      <h1>ทำบัตรสมาชิกกลุ่ม <span>“ขวัญใจด่านตรวจ”</span></h1>
+      <p class="subtitle">
+        กรอกชื่อ ฉายา อัปโหลดรูป เลือกธีมกับระดับ ติดสติกเกอร์ แล้วโหลดไปขิงในกลุ่มได้เลย
+        <strong>ข้อมูลทั้งหมดประมวลผลในเครื่องคุณ ไม่ส่งขึ้นเซิร์ฟเวอร์</strong>
+      </p>
+    </div>
+  </header>
+
+  <main class="container app-layout">
+    <!-- Left / Top: Live Card Preview -->
+    <section class="preview-column" aria-label="ตัวอย่างบัตรสมาชิก">
+      <div class="preview-card">
+        <div class="preview-header">
+          <div class="preview-title-group">
+            <span class="live-dot" aria-hidden="true"></span>
+            <h2>ตัวอย่างบัตรจริง</h2>
+          </div>
+          <span class="card-size-tag">1011 × 638 px</span>
+        </div>
+
+        <div class="canvas-stage" id="canvasStage">
+          <canvas
+            id="cardCanvas"
+            width="1011"
+            height="638"
+            aria-label="ตัวอย่างบัตรสมาชิกกลุ่ม ขวัญใจด่านตรวจ"
+          ></canvas>
+        </div>
+
+        <p class="canvas-hint" id="canvasHint">
+          💡 อัปโหลดรูปแล้วลากในกรอบเพื่อปรับตำแหน่ง • เลื่อนลูกกลิ้งเมาส์หรือใช้แถบซูมได้
+        </p>
+
+        <!-- Quick Selected Sticker Controls (shown only when a sticker is selected) -->
+        <div class="selected-sticker-bar hidden" id="selectedStickerBar" aria-label="ปรับแต่งสติกเกอร์ที่เลือก">
+          <div class="selected-sticker-head">
+            <strong id="selectedStickerName">สติกเกอร์ที่เลือก</strong>
+            <button type="button" class="btn-danger-sm" id="deleteStickerBtn">ลบชิ้นนี้</button>
+          </div>
+          <div class="slider-grid">
+            <label class="range-field">
+              <span>ขนาด <strong id="stickerScaleVal">100%</strong></span>
+              <input type="range" id="stickerScaleSlider" min="45" max="180" value="100" />
+            </label>
+            <label class="range-field">
+              <span>หมุน <strong id="stickerRotateVal">0°</strong></span>
+              <input type="range" id="stickerRotateSlider" min="-180" max="180" value="0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Download / Share / Reset Actions -->
+        <div class="action-panel">
+          <div class="missing-hint" id="missingHint" role="status" aria-live="polite"></div>
+
+          <div class="action-buttons">
+            <button type="button" class="btn btn-primary" id="downloadBtn" disabled>
+              <span aria-hidden="true">⬇</span>
+              <span>ดาวน์โหลดบัตร (PNG)</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary hidden" id="shareBtn" disabled>
+              <span aria-hidden="true">📤</span>
+              <span>แชร์บัตร</span>
+            </button>
+
+            <button type="button" class="btn btn-ghost" id="resetAllBtn">
+              <span aria-hidden="true">↺</span>
+              <span>ล้างข้อมูล</span>
+            </button>
+          </div>
+
+          <p class="privacy-note">
+            🔒 รูปและข้อความจะอยู่ในเบราว์เซอร์ของคุณเท่านั้น จะออกจากเครื่องเมื่อคุณกดแชร์ด้วยตัวเอง
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right / Bottom: Editor Controls -->
+    <section class="controls-column" aria-label="ตั้งค่าข้อมูลบัตร">
+      <!-- Step 1: Member Info -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="step-num">1</span>
+          <h2>ข้อมูลสมาชิก</h2>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="nameInput">ชื่อ <span class="req">*</span></label>
+            <span class="char-count" id="nameCount">0/30</span>
+          </div>
+          <input
+            type="text"
+            id="nameInput"
+            maxlength="30"
+            placeholder="เช่น สมชาย สายซิ่ง"
+            autocomplete="off"
+          />
+          <p class="field-error hidden" id="nameError"></p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="nicknameInput">ฉายา <span class="req">*</span></label>
+            <span class="char-count" id="nicknameCount">0/30</span>
+          </div>
+          <div class="input-with-btn">
+            <input
+              type="text"
+              id="nicknameInput"
+              maxlength="30"
+              placeholder="เช่น ราชาไฟเขียว"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-accent" id="randomNicknameBtn">
+              🎲 สุ่มฉายา
+            </button>
+          </div>
+          <p class="field-error hidden" id="nicknameError"></p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <span class="sub-label-inline">วันหมดอายุ</span>
+          </div>
+          <div class="expiry-grid" role="radiogroup" aria-label="เลือกวันหมดอายุ">
+            <button type="button" class="expiry-option active" data-expiry="เมื่อออกจากกลุ่ม" role="radio" aria-checked="true">
+              <span>เมื่อออกจากกลุ่ม</span>
+            </button>
+            <button type="button" class="expiry-option" data-expiry="ตลอดชีพ" role="radio" aria-checked="false">
+              <span>ตลอดชีพ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Photo Upload & Transform -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="step-num">2</span>
+          <h2>รูปโปรไฟล์</h2>
+        </div>
+
+        <label class="upload-dropzone" id="uploadDropzone" for="photoInput">
+          <input
+            type="file"
+            id="photoInput"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            class="sr-only"
+          />
+          <div class="upload-icon" aria-hidden="true">🖼️</div>
+          <div class="upload-copy">
+            <strong id="uploadLabel">กดเพื่อเลือกรูป หรือลากรูปมาวางที่นี่</strong>
+            <span>รองรับ JPG, PNG, WebP ขนาดไม่เกิน 5 MB</span>
+          </div>
+        </label>
+
+        <p class="field-error hidden" id="photoError" role="alert"></p>
+
+        <div class="photo-tools hidden" id="photoTools">
+          <div class="slider-row">
+            <label for="zoomSlider">ซูมรูป <strong id="zoomValue">100%</strong></label>
+            <input type="range" id="zoomSlider" min="100" max="300" value="100" step="1" />
+          </div>
+          <div class="photo-tool-btns">
+            <button type="button" class="btn btn-soft-sm" id="resetPhotoBtn">จัดรูปตรงกลาง</button>
+            <button type="button" class="btn btn-soft-sm" id="changePhotoBtn">เปลี่ยนรูป</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Theme & Level -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="step-num">3</span>
+          <h2>ธีมและระดับสมาชิก</h2>
+        </div>
+
+        <div class="sub-block">
+          <span class="sub-label">เลือกธีมบัตร</span>
+          <div class="theme-grid" role="radiogroup" aria-label="เลือกธีมบัตร">
+            <button type="button" class="theme-option active" data-theme="playful" role="radio" aria-checked="true">
+              <span class="swatch swatch-playful" aria-hidden="true"></span>
+              <span class="option-text">
+                <strong>ตลกสดใส</strong>
+                <small>ค่าเริ่มต้น</small>
+              </span>
+            </button>
+
+            <button type="button" class="theme-option" data-theme="vip" role="radio" aria-checked="false">
+              <span class="swatch swatch-vip" aria-hidden="true"></span>
+              <span class="option-text">
+                <strong>หรู VIP</strong>
+                <small>ดำขอบทอง</small>
+              </span>
+            </button>
+
+            <button type="button" class="theme-option" data-theme="gamer" role="radio" aria-checked="false">
+              <span class="swatch swatch-gamer" aria-hidden="true"></span>
+              <span class="option-text">
+                <strong>เกมการ์ดตัวละคร</strong>
+                <small>ม่วงเรืองแสง</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <span class="sub-label">ระดับสมาชิก</span>
+          <div class="level-grid" role="radiogroup" aria-label="ระดับสมาชิก">
+            <button type="button" class="level-option active" data-level="newbie" role="radio" aria-checked="true">
+              <span class="level-emoji" aria-hidden="true">🌱</span>
+              <span>น้องใหม่</span>
+            </button>
+
+            <button type="button" class="level-option" data-level="regular" role="radio" aria-checked="false">
+              <span class="level-emoji" aria-hidden="true">⭐</span>
+              <span>ขาประจำ</span>
+            </button>
+
+            <button type="button" class="level-option" data-level="legend" role="radio" aria-checked="false">
+              <span class="level-emoji" aria-hidden="true">👑</span>
+              <span>ตำนาน</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Stickers -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="step-num">4</span>
+          <h2>สติกเกอร์ตกแต่งรูป</h2>
+          <span class="sticker-counter" id="stickerCounter">0/5</span>
+        </div>
+
+        <p class="panel-desc">
+          กดเลือกสติกเกอร์เพื่อวางในกรอบรูป (สูงสุด 5 ชิ้น) แล้วลาก ย่อขยาย หรือหมุนได้ทันที
+        </p>
+
+        <div class="sticker-palette" id="stickerPalette" aria-label="เลือกสติกเกอร์"></div>
+        <p class="field-warning hidden" id="stickerNotice" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>บัตรนี้ทำขึ้นมาเพื่อตรวจคนเข้ากลุ่ม</p>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

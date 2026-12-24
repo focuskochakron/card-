@@ -1,0 +1,11 @@
+{
+  "name": "checkpoint-card-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "เว็บทำบัตรสมาชิกกลุ่ม ขวัญใจด่านตรวจ (HTML/CSS/JS + Canvas) พร้อม deploy บน Vercel",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check app.js && node --check server.js && node tests/verify-requirements.js"
+  }
+}

@@ -4,8 +4,8 @@
   "private": true,
   "description": "เว็บทำบัตรสมาชิกกลุ่ม ขวัญใจด่านตรวจ (HTML/CSS/JS + Canvas) พร้อม deploy บน Vercel",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "check": "node --check app.js && node --check server.js && node tests/verify-requirements.js"
+    "start": "node scripts/dev-server.js",
+    "dev": "node scripts/dev-server.js",
+    "check": "node --check app.js && node --check scripts/dev-server.js && node tests/verify-requirements.js"
   }
 }
